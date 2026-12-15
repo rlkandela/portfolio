@@ -1,0 +1,9 @@
+[package]
+name = "infra-cloudflare"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+application = { path = "../../application" }
+domain = { path = "../../domain" }
+worker = "0.9.0"
