@@ -46,5 +46,10 @@ fmt-web:
 dev-web:
     bun run dev
 
+# Build and deploy the web to Cloudflare (rlkandela.com)
+[working-directory('web')]
+deploy-web:
+    bunx wrangler deploy
+
 # Run all formatters
 fmt: fmt-backend fmt-web

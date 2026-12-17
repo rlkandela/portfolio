@@ -1,5 +1,7 @@
 name = "portfolio-web"
 compatibility_date = "2026-12-01"
+routes = [{ pattern = "rlkandela.com", custom_domain = true }]
+workers_dev = false
 
 [assets]
 directory = "./dist"
