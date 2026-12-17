@@ -5,33 +5,46 @@ default:
     @just --list
 
 # Check the whole backend natively and the Workers crates on wasm32
-[working-directory: 'backend']
+[working-directory('backend')]
 check:
     cargo check --workspace
     cargo check {{ wasm_crates }} --target wasm32-unknown-unknown
 
 # Run clippy natively and on wasm32
-[working-directory: 'backend']
+[working-directory('backend')]
 lint:
     cargo clippy --workspace -- -D warnings
     cargo clippy {{ wasm_crates }} --target wasm32-unknown-unknown -- -D warnings
 
 # Format Rust code
-[working-directory: 'backend']
-fmt:
+[working-directory('backend')]
+fmt-backend:
     cargo fmt --all
 
 # Run backend tests
-[working-directory: 'backend']
+[working-directory('backend')]
 test:
     cargo test --workspace
 
 # Run the native adapter (tokio + axum) on localhost:3000
-[working-directory: 'backend']
+[working-directory('backend')]
 dev-native:
     cargo run -p native
 
 # Run the Worker locally with wrangler (localhost:8787)
-[working-directory: 'backend/apps/workers']
+[working-directory('backend/apps/workers')]
 dev-worker:
     bunx wrangler dev
+
+# Format web code
+[working-directory('web')]
+fmt-web:
+    bunx prettier --write --list-different .
+
+# Run the web development server
+[working-directory('web')]
+dev-web:
+    bun run dev
+
+# Run all formatters
+fmt: fmt-backend fmt-web
