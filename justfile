@@ -10,6 +10,11 @@ check:
     cargo check --workspace
     cargo check {{ wasm_crates }} --target wasm32-unknown-unknown
 
+# Check the xtask secrets
+[working-directory('backend')]
+check-secrets-xtask:
+    secretspec check --profile xtask
+
 # Run clippy natively and on wasm32
 [working-directory('backend')]
 lint:
