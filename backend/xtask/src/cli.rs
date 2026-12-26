@@ -4,6 +4,7 @@ use clap::{Args, Parser, Subcommand};
 #[derive(Parser)]
 #[command(name = "Portfolio Backend XTask", version)]
 pub struct Cli {
+    // TODO // Use this in the logging setup or replace with --log-level
     /// Enables debug logging.
     #[arg(long, global = true)]
     pub debug: bool,
@@ -24,6 +25,7 @@ pub struct SeedTaxonomyArgs {
     #[arg(long)]
     pub unauthenticated: bool,
 
+    // TODO // Not used yet, no cache implementation
     /// Forces the seeding by invalidating the cache.
     #[arg(long)]
     pub force_refresh: bool,

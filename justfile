@@ -1,4 +1,6 @@
 wasm_crates := "-p domain -p application -p infra-cloudflare -p workers"
+export CARGO_TERM_COLOR := "always"
+export CLICOLOR_FORCE := "1"
 
 # List recipes
 default:
@@ -35,6 +37,12 @@ test:
 [working-directory('backend')]
 dev-native:
     cargo run -p native
+
+# Run the xtask cli
+[no-exit-message]
+[working-directory('backend')]
+xtask *args:
+    @if [ -t 1 ]; then export CARGO_TERM_COLOR=always CLICOLOR_FORCE=1; fi; secretspec run --profile xtask -- cargo xtask {{ args }}
 
 # Run the Worker locally with wrangler (localhost:8787)
 [working-directory('backend/apps/workers')]
