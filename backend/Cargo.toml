@@ -4,6 +4,8 @@ members = [
     "apps/native",
     "apps/workers",
     "crates/application",
-    "crates/domain", "crates/infra/cloudflare",
+    "crates/domain",
+    "crates/infra/cloudflare",
     "crates/infra/native",
+    "xtask",
 ]
