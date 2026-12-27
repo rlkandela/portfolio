@@ -1,7 +1,10 @@
 mod errors;
 mod fs;
+mod write_only;
 
 pub use errors::CacheError;
+pub use fs::FsCache;
+pub use write_only::WriteOnlyCache;
 
 /// Basic caching trait. Valid keys must match:
 /// `[a-zA-Z0-9_-]+`

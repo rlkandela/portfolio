@@ -25,7 +25,6 @@ pub struct SeedTaxonomyArgs {
     #[arg(long)]
     pub unauthenticated: bool,
 
-    // TODO // Not used yet, no cache implementation
     /// Forces the seeding by invalidating the cache.
     #[arg(long)]
     pub force_refresh: bool,
