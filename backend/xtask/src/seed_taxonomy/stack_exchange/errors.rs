@@ -1,6 +1,8 @@
+use crate::seed_taxonomy::cache::CacheError;
+
 #[derive(Debug, thiserror::Error)]
 pub enum ApiError {
-    #[error("HTTP transport error: {0}")]
+    #[error("HTTP transport error")]
     Transport(#[from] ureq::Error),
 
     #[error("API {status}: {message}")]
@@ -14,9 +16,12 @@ pub enum ApiError {
     #[error("HTTP {status}: {body}")]
     Http { status: u16, body: String },
 
-    #[error("URL parse error: {0}")]
+    #[error("Cache error")]
+    Cache(#[from] CacheError),
+
+    #[error("URL parse error")]
     UrlParse(#[from] url::ParseError),
 
-    #[error("Response deserialization error: {0}")]
+    #[error("Response deserialization error")]
     Deserialization(#[from] serde_json::Error),
 }

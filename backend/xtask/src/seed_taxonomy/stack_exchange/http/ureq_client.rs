@@ -1,20 +1,6 @@
 use std::time::Duration;
 
-use crate::seed_taxonomy::stack_exchange::ApiError;
-
-pub struct HttpResponse {
-    pub status: u16,
-    pub body: Vec<u8>,
-}
-
-/// Trait to allow generics for testing purposes
-pub trait HttpClient {
-    fn get<'a>(
-        &self,
-        url: impl AsRef<str>,
-        query: impl IntoIterator<Item = (&'a str, &'a str)>,
-    ) -> Result<HttpResponse, ApiError>;
-}
+use crate::seed_taxonomy::stack_exchange::{ApiError, HttpClient, HttpResponse};
 
 pub struct UreqClient {
     agent: ureq::Agent,

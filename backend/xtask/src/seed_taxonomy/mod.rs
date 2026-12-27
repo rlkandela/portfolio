@@ -1,3 +1,4 @@
+mod cache;
 mod seed;
 mod stack_exchange;
 
