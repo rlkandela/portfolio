@@ -21,6 +21,11 @@ lint:
 fmt-backend:
     cargo fmt --all
 
+# Check Rust code format
+[working-directory('backend')]
+fmt-check-backend:
+    cargo fmt --all --check
+
 # Run backend tests
 [working-directory('backend')]
 test:
@@ -36,19 +41,37 @@ dev-native:
 dev-worker:
     bunx wrangler dev
 
+[private]
+[working-directory('web')]
+check-bun-version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    expected="$(bun --print 'require("./package.json").packageManager')"
+    expected="${expected#bun@}"
+    current="$(bun --version)"
+    if [[ "$current" != "$expected" ]]; then
+        echo "Expected bun $expected, but found $current" >&2
+        exit 1
+    fi
+
 # Format web code
 [working-directory('web')]
-fmt-web:
+fmt-web: check-bun-version
     bunx prettier --write --list-different .
+
+# Check web code format
+[working-directory('web')]
+fmt-check-web: check-bun-version
+    bunx prettier --check .
 
 # Run the web development server
 [working-directory('web')]
-dev-web:
+dev-web: check-bun-version
     bun run dev
 
 # Build and deploy the web to Cloudflare (rlkandela.com)
 [working-directory('web')]
-deploy-web:
+deploy-web: check-bun-version
     bunx wrangler deploy
 
 # Run all formatters
