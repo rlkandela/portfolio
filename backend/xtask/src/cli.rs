@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use clap::{Args, Parser, Subcommand};
 
 /// Cli for executing utility commands for the backend project.
@@ -33,4 +35,7 @@ pub struct SeedTaxonomyArgs {
     /// Setting this to 0 retrieves all the tags.
     #[arg(long, default_value_t = 100)]
     pub min_popularity: usize,
+
+    /// Route to SQLite DB.
+    pub sqlite_db: PathBuf,
 }

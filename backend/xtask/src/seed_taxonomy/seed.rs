@@ -4,6 +4,7 @@ use crate::{
     cli::SeedTaxonomyArgs,
     seed_taxonomy::{
         cache::{Cache, FsCache, WriteOnlyCache},
+        offers::read_offers,
         stack_exchange::{StackExchangeClient, UreqClient},
     },
 };
@@ -37,15 +38,9 @@ pub fn seed_taxonomy(seed_args: SeedTaxonomyArgs) -> Result<()> {
     let http_client = UreqClient::new();
     let client = StackExchangeClient::new(http_client, cache, app_key)
         .context("While obtaining a new Stack Exchange Client")?;
-    let response = client.get_tags(seed_args.min_popularity)?;
-    let tag = &response[0];
-    println!("tag: {:?}", tag);
+    let tags_response = client.get_tags(seed_args.min_popularity)?;
     let synonyms_response = client.get_tag_synonyms()?;
-    println!("synonyms: {}", synonyms_response.len());
-    synonyms_response
-        .iter()
-        .take(30)
-        .enumerate()
-        .for_each(|(idx, val)| println!("synonym[{}]: {}", idx, val.from_tag));
+    let offers = read_offers(&seed_args.sqlite_db).context("While reading offers")?;
+    println!("{:?}", offers);
     Ok(())
 }
